@@ -1,0 +1,7 @@
+{
+  "name": "leonardseo-skills",
+  "version": "1.0.0",
+  "private": true,
+  "bin": { "leonardseo-skills": "install.mjs" },
+  "files": ["install.mjs"]
+}

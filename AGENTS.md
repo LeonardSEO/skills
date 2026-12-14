@@ -14,4 +14,6 @@ This repository holds Leonard's personal collection of reusable agent skills. Le
 
 Run `npx skills add . --list` at the repository root after adding or renaming a skill. Confirm that the expected names appear exactly once. For changes to installation behavior, test from a disposable project using the absolute repository path as the source. Keep generated installation files out of this repository.
 
-The README uses CLI discovery as the live catalog. Update it when installation or contribution instructions change.
+Keep the README catalog sorted by skill name and link to each imported revision. Preserve licenses, supporting files and local adaptations. Update the counts when the collection changes.
+
+The full installer fetches two rstack skills directly from their author. Keep the explicit selection to avoid replacing `unslop`. Keep Codex plugin installation separate and test it with an isolated `CODEX_HOME` and home directory.
