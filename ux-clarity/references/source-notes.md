@@ -6,19 +6,19 @@ The UX Clarity skill is a new, standalone instruction set that synthesizes commo
 
 | Source | Upstream file | Blob SHA | License |
 | --- | --- | --- | --- |
-| Design with Intent / Organize by ghaida | https://github.com/ghaida/intent/blob/main/skills/organize/SKILL.md | `21fbc9ea8d144e38f05fe872779c238f10aa3acf` | CC0 1.0 |
-| Uxcel Lab / Dashboard | https://github.com/Uxcel-Lab/product-skills/blob/main/ux/screens/dashboard/SKILL.md | `a3a437b42f0d21e341135b1590e627fedc998ef0` | MIT, copyright Uxcel Lab 2026 |
-| Wondel.ai / UX Heuristics | https://github.com/wondelai/skills/blob/main/ux-heuristics/SKILL.md | `63e6db1c88ba20d7e5ef7391d266ef6b3019a3b0` | MIT, copyright Wondel.ai sp. z o.o. 2025 |
-| Impeccable / Distill by Paul Bakaus | https://github.com/pbakaus/impeccable/blob/main/skill/reference/distill.md | `cf8225ce94175f32d0b4f723f67019527ed6836f` | Apache-2.0 |
+| Design with Intent / Organize by ghaida | <https://github.com/ghaida/intent/blob/main/skills/organize/SKILL.md> | `21fbc9ea8d144e38f05fe872779c238f10aa3acf` | CC0 1.0 |
+| Uxcel Lab / Dashboard | <https://github.com/Uxcel-Lab/product-skills/blob/main/ux/screens/dashboard/SKILL.md> | `a3a437b42f0d21e341135b1590e627fedc998ef0` | MIT, copyright Uxcel Lab 2026 |
+| Wondel.ai / UX Heuristics | <https://github.com/wondelai/skills/blob/main/ux-heuristics/SKILL.md> | `63e6db1c88ba20d7e5ef7391d266ef6b3019a3b0` | MIT, copyright Wondel.ai sp. z o.o. 2025 |
+| Impeccable / Distill by Paul Bakaus | <https://github.com/pbakaus/impeccable/blob/main/skill/reference/distill.md> | `cf8225ce94175f32d0b4f723f67019527ed6836f` | Apache-2.0 |
 
 `distill` is a command/reference within the larger Impeccable skill, not a separately installable original skill. This synthesis does not use its CLI, hooks, detector rules, or scripts.
 
 Full upstream licenses are available at:
 
-- https://github.com/ghaida/intent/blob/main/LICENSE
-- https://github.com/Uxcel-Lab/product-skills/blob/main/LICENSE
-- https://github.com/wondelai/skills/blob/main/LICENSE
-- https://github.com/pbakaus/impeccable/blob/main/LICENSE
+- <https://github.com/ghaida/intent/blob/main/LICENSE>
+- <https://github.com/Uxcel-Lab/product-skills/blob/main/LICENSE>
+- <https://github.com/wondelai/skills/blob/main/LICENSE>
+- <https://github.com/pbakaus/impeccable/blob/main/LICENSE>
 
 ## Retained strengths and changes
 
@@ -60,7 +60,7 @@ These problems depend on product context, roles, semantics, and user needs. A de
 
 ## Additional project guidance
 
-At the maintainer's request, selected principles from the supplied project document `docs/UI.md` were incorporated on 2026-10-28. The adaptation adds task-group focus, distinct authoritative states, honest failure feedback, preservation of input and return context, direct-entry checks, accessible interaction alternatives, and end-to-end checks for reusable editors. The source document is not bundled or required at runtime.
+Selected principles from the maintainer's internal product guidelines were incorporated on 2026-10-28. The adaptation adds task-group focus, distinct authoritative states, honest failure feedback, preservation of input and return context, direct-entry checks, accessible interaction alternatives, and end-to-end checks for reusable editors. The source document is not bundled or required at runtime.
 
 Fixed dimensions, mandatory collapsed navigation, restrictive card rules, and a blanket ban on alternate interactions were not adopted. These remain contextual design decisions rather than universal usability rules.
 
@@ -68,4 +68,4 @@ On 2026-10-30, the maintainer's supplied product-style document added guidance o
 
 ## Originality and distribution
 
-UX Clarity describes established interaction-design concepts in new wording and combines them into a separate workflow. It does not embed upstream SKILL.md files, executable code, branded CSS templates, or command prompts. Original upstream rights remain with their respective owners. Link to the original files for license and future updates.
+UX Clarity describes established interaction-design concepts in new wording and combines them into a separate workflow. It does not embed upstream SKILL.md files, executable code, branded CSS templates, or command prompts. No Apache-licensed text from Impeccable is reproduced here. Original upstream rights remain with their respective owners. Link to the original files for license and future updates.

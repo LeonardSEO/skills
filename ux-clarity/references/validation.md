@@ -52,11 +52,7 @@ Each check should identify the start state, action, expected UI state, and wheth
 
 ## 4. Evidence and reporting
 
-Use three evidence levels:
-
-- **Observed/reproduced:** Actual browser, recorded test, or direct UI interaction.
-- **Reported:** Stakeholder or user feedback, not independently tested.
-- **Hypothesized:** Proposed from code inspection, screenshots, or best practices.
+Use **verified**, **reported** or **inferred** for findings as defined in [step 1](../SKILL.md). Record the source and scope of each claim. For example, a test may verify that the focus returns while user comprehension remains unknown.
 
 For each proposed change, record the problem it solves, the alternative considered, any risk of hiding required content, and the validation condition. Do not treat a stakeholder's preferred layout ("use three tabs") as proof that tabs are the correct pattern; test the underlying problem ("my primary actions are hard to find").
 
@@ -79,10 +75,13 @@ Check only applicable items. Do not invent dependencies or tasks unrelated to th
 - Selection, focus, saving, saved, and completion remain distinct; navigation or preview does not trigger business completion.
 - Empty data, no matches, load failure, and denied access have distinct, honest recovery paths. Background refresh preserves usable context when safe.
 - Returning from detail restores useful filters, sorting, list position, selection, and focus without reviving invalid state.
-- Keyboard, focus, touch, zoom, and small-screen order remain usable; dragging has a non-drag alternative.
+- Mouse, touch and keyboard users can reach and operate primary actions. Focus stays visible and logical. Hover and drag interactions have keyboard and touch alternatives. Check zoom, reflow and reading order on small screens.
+- Selection and errors are perceivable without color. Check control semantics and recovery with the [interaction checks](interaction-patterns.md).
+- Pending actions acknowledge input, prevent duplicate submissions and leave unrelated work available. Announce important status changes without repeating routine updates.
+- For native apps check system Back, interrupted journeys and restored state after relaunch.
 - Long labels, translations, large values, and dense controls do not clip essential content or create unintended page overflow; scroll ownership is clear.
 - For reusable builders or templates, create a fresh item, configure it, save, reopen, and complete its public flow in a safe test context. A copied item or editor screenshot alone does not establish reuse. Do not send real submissions or trigger external effects without authorization.
 - Existing design tokens, typography, and components are reused unless an exception is justified. Where an approved product reference exists, compare applicable normal, empty, and narrow views, including long labels, for hierarchy, surfaces, and text density without forcing different tasks into the same layout. A successful build does not establish visual agreement.
 - Automated checks are run when available; limitations are disclosed.
 
-Conclude with: **verified**, **not verified**, and **requires user observation**. Never collapse these categories into one claim that UX has been proven better.
+Keep the end-of-work summary separate from finding labels. Report **checks performed** with outcomes, **checks not run** with limitations and **questions for user observation** where applicable. A verified behavior alone does not demonstrate improved usability.
