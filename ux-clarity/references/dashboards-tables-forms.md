@@ -6,11 +6,11 @@ Use when an interface mixes operational work, reporting, data records, and confi
 
 1. Classify the dashboard
 2. Operational task hierarchy
-3. Metric and activity design
+3. Metrics and activity
 4. Tables and lists
 5. Forms and date constraints
 6. Settings and template editing
-7. Role differences and responsive layout
+7. Roles and responsive layouts
 
 ## 1. Classify the dashboard
 
@@ -42,7 +42,7 @@ Before showing a metric, complete: "A user sees this in order to decide ____." I
 - Keep the time range, units, scope, and short definitions visible where needed for correct interpretation. Make extended definitions and calculation details available on request through a named, keyboard- and touch-accessible control; not every metric needs an explanatory paragraph.
 - Avoid duplicate-looking metrics from different versions unless version comparison is a deliberate user task; prefer a clear aggregate with drill-down.
 - For activity history, distinguish **sent**, **first viewed**, **most recently viewed**, and **view count** only when events can actually be tracked reliably.
-- If reporting quote opens, define whether the count means unique sessions, unique recipients, or raw events; don't present refreshes as unique interest without qualification.
+- If reporting document opens, define whether the count means unique sessions, unique recipients, or raw events; don't present refreshes as unique interest without qualification.
 - Never imply that a metric or notification exists when there is no supported underlying event source.
 - Keep data needed for comparison together rather than segregating comparable numbers into separate tabs.
 - Use visualizations for a question (trend, category comparison, composition); a table may be better for exact values and individual action.
@@ -64,7 +64,7 @@ A good operational table should let the user scan, locate, compare, and act. Che
 - **Pagination / density:** Preserve keyboard and screen-reader navigation, maintain stable row identity and context.
 - **Mobile:** Preserve the fields users compare. Consider compact rows, a dedicated detail route, or scrollable tables depending on the job.
 
-A table with more columns is not inherently worse. Hiding a field used to qualify leads or choose priority may increase work more than it saves space. Ask which roles need the field, and whether it belongs in the default visible set.
+A table with more columns is not inherently worse. Hiding a field used to assess eligibility or choose priority may increase work more than it saves space. Ask which roles need the field, and whether it belongs in the default visible set.
 
 ## 5. Forms and date constraints
 

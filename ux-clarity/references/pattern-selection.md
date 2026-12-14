@@ -14,7 +14,7 @@ Use this reference when the user asks how a page or application should be arrang
 
 ## 1. Decision sequence
 
-1. Name the user's current task in a short verb phrase: "prepare a quote," "follow up a lead," "compare revenue," "edit email templates." Different jobs may belong in different places.
+1. Name the user's current task in a short verb phrase: "resume playback," "compare fares," "review changes," "edit notification settings." Different jobs may belong in different places.
 2. Decide whether the content is a **destination**, **view of one destination**, **attribute of a collection**, **optional detail**, **step in a process**, or **action**.
 3. Identify what must remain visible together for comparison, safety, or a correct decision.
 4. Consider count, complexity, user frequency, persistence, mobile space, and permissions.
@@ -30,7 +30,7 @@ Use this reference when the user asks how a page or application should be arrang
 | **Tabs** | Small set of peer modes or mutually exclusive workflow views in one context | Users compare views side by side; unrelated destinations; too many or unstable tabs | Descriptive labels, obvious selected state, stable switching, accessible keyboard behavior |
 | **Segmented control** | 2-4 tightly related display modes or compact mutually exclusive state | Larger navigation or complex content with separate identities | Immediate selection feedback, clear label and selected state |
 | **Accordion** | Optional or secondary detail within a page; groups of infrequently changed settings | Primary action, critical status, mandatory instructions, or major navigation | Recognizable header, disclosure state, keyboard access, predictable reset/persistence |
-| **Filter / facet** | Narrow a collection by independent attributes, date range, owner, province, status | Separating fundamentally different workflows; hiding high-priority actionable items behind unknown defaults | Visible applied filters, clear reset, result count, sensible default, URL/state persistence as appropriate |
+| **Filter / facet** | Narrow a collection by independent attributes, date range, owner, region, status | Separating fundamentally different workflows; hiding high-priority actionable items behind unknown defaults | Visible applied filters, clear reset, result count, sensible default, URL/state persistence as appropriate |
 | **Search** | Known-item retrieval among many records or topics | Covering up poor categories for common tasks | Useful labels, accessible results, no-results recovery, filter compatibility |
 | **Summary + drill-down** | Overview decisions require detail only after an anomaly or selection | All detail is needed simultaneously for live operational decisions | Clear relationship between summary and detail, unambiguous navigation back |
 | **Table** | Users scan, sort, compare, and act on many records with repeated attributes | Few rich items where visual recognition matters more than attribute comparison | Scannable labels, meaningful sort/filter, stable row actions, mobile fallback |
@@ -51,7 +51,9 @@ Never add a modal solely to hide clutter. Avoid nested tabs and nested accordion
 
 ### Tabs versus filters
 
-A small number of named, stable workflow phases (e.g., "Needs action," "Sent," "Closed") can justify tabs. When statuses are numerous, combinable, or vary by project, use filters instead. If a role primarily works the pending queue, that view may be the default for that role; it should not silently replace the saved selection of another user.
+Use tabs for stable peer workflows with different tasks, such as writing and reviewing. Use visible filters for one collection when users combine statuses or filter by owner. For simultaneous comparison, keep the relevant statuses in one grouped view or table.
+
+A lifecycle status describes a record. A queue groups records needing action and may span several statuses. Urgency determines which items need attention first. A queue can be a named view with its own filters. Respect saved choices before applying role defaults.
 
 ### Sections versus new pages
 
@@ -88,6 +90,8 @@ On each entry point, the user should be able to recognize:
 - How to return to a familiar place without losing necessary work.
 
 Use stable global navigation for significant destinations and local navigation for in-page modes. Show the current section and a descriptive page title; use breadcrumbs when hierarchy depth makes them useful, not automatically on every one-level screen. Preserve expected browser history and deep links. When a view, tab, filter, or selection should be shareable or restorable, represent it in the URL as appropriate. Direct entry and refresh should resolve to a valid, understandable state; unavailable destinations need a clear recovery path without exposing restricted data.
+
+In native apps, trace the navigation stack, system Back or equivalent gestures, deep links and state restoration after interruption or relaunch. Check that restored objects still exist and are accessible.
 
 Use search when collections are large or users commonly know what they want. Provide browse options to new users who do not know search terms. A zero-results state should guide correction rather than merely announce failure.
 

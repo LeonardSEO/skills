@@ -55,11 +55,7 @@ Assign each finding a severity based on likely task consequences, not the aesthe
 | **3** | Repeated confusion, major delay, or frequent task failure | High-priority fix |
 | **4** | Task blocked, dangerous misrepresentation, or no viable recovery | Resolve before further rollout |
 
-Weight impact, frequency, persistence, affected roles, and severity of mistakes. A rare but irreversible destructive action can outrank frequently annoying spacing. Show confidence:
-
-- **Verified:** Reproduced in the actual interface, test, or direct observation.
-- **Reported:** User or stakeholder described behavior, not yet reproduced.
-- **Inferred:** Potential issue predicted from code, screenshots, or structural reasoning.
+Weight impact, frequency, persistence, affected roles, and severity of mistakes. A rare but irreversible destructive action can outrank frequently annoying spacing. Use the [finding labels in step 1](../SKILL.md) for each claim. A reproduced symptom can still have an inferred cause.
 
 Do not convert these labels into invented percentages. Do not present a single aggregate UX grade or a measured success claim without collected data.
 
@@ -68,7 +64,8 @@ Do not convert these labels into invented percentages. Do not present a single a
 ```text
 Location: Quotes > Drafts, sales role
 User task: Prepare the next quote for sending
-Evidence: Reported that Drafts is hidden behind a different default tab
+Evidence: Reported — sales staff say Drafts is hidden behind a different default tab
+Impact: Staff have to switch views before resuming work
 Heuristic: Recognition / task relevance
 Severity: 2 (provisional; frequency unknown)
 Recommendation: Default sales users to the actionable queue; preserve named views
@@ -93,7 +90,7 @@ Do not invoke arbitrary numerical rules such as a mandatory three-click maximum 
 
 ## 5. Audit reporting
 
-For each issue provide a screen, job, observable symptom, evidence level, severity, fix, trade-off, and acceptance check. Consolidate related symptoms into a root cause where possible. Prioritize three to five changes for an ordinary single-page review, more only when the user asks for a thorough audit.
+For each issue provide a screen, job, observable symptom, evidence level, severity, fix, trade-off, and acceptance check. Consolidate related symptoms into a root cause where possible. Include only substantiated issues. A review can end with no findings.
 
 For conflicting stakeholder requests, distinguish:
 
@@ -105,19 +102,4 @@ Do not mechanically implement every requested tab, accordion, or new page. Prese
 
 ## 6. Interaction and accessibility checks
 
-Check applicable states, including first load, empty results, filtered results, validation failure, save pending/success/error, navigation away, and re-entry. When changing structure or visibility, test:
-
-- Every primary action remains reachable by mouse, touch, and keyboard.
-- Focus is visible, logical, and returned appropriately after temporary UI closes.
-- Labels and selected/current state are perceivable without color alone.
-- Semantics for tabs, accordions, links, buttons, and tables match behavior.
-- Text can reflow at narrow widths; comparisons remain possible.
-- Error feedback identifies the problem and recovery without discarding inputs.
-- A user can reverse or cancel a temporary edit and knows whether changes were saved.
-- Navigation preserves expected history and does not silently lose critical input.
-- Selected, focused, available, editable, saved, and completed states remain distinct. Navigation or preview selection must not advance a business process; success feedback and enabled actions follow the authoritative state.
-- Empty data, no filter matches, loading failure, and denied access are distinguishable. A failure must not appear to be a successful empty result or silently substitute misleading data.
-- Pending actions acknowledge input and prevent duplicate submission without blocking unrelated work. Announce important asynchronous changes accessibly without repeating routine status.
-- Dragging and essential hover interactions have discoverable keyboard and touch alternatives.
-
-This review flags likely issues; use platform guidelines and actual accessibility testing for compliance claims. Do not claim WCAG conformance from code inspection alone.
+Follow the affected task through the [regression checklist](validation.md). For individual controls use the [interaction checks](interaction-patterns.md). Report only tested behavior. Code inspection alone cannot establish WCAG conformance.

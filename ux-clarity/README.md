@@ -32,6 +32,17 @@ Install globally:
 npx skills add LeonardSEO/ux-clarity -g
 ```
 
+### Claude Code marketplace
+
+As an alternative to the Skills CLI, use these commands in Claude Code with a repository revision containing the marketplace manifest.
+
+```text
+/plugin marketplace add LeonardSEO/ux-clarity
+/plugin install ux-clarity@leonardseo
+```
+
+For a local checkout, replace `LeonardSEO/ux-clarity` with its absolute path. Choose one installation method to avoid duplicate skills.
+
 <details>
 <summary>Manual installation</summary>
 
@@ -48,7 +59,7 @@ Keep `SKILL.md`, `references/`, and `agents/` together so relative references co
 
 ## Quick start
 
-In Codex, invoke the skill with `$ux-clarity`. In Claude Code, use `/ux-clarity`. Follow your agent's invocation convention elsewhere.
+In Codex, invoke the skill with `$ux-clarity`. For a standalone Claude Code skill, use `/ux-clarity`. For a plugin installation, select UX Clarity from the slash command menu. Follow your agent's invocation convention elsewhere.
 
 ### Audit an existing interface
 
@@ -87,14 +98,16 @@ Verify keyboard access, empty states, cancellation, and navigation.
 
 The skill starts with the user's role and job, inventories the relevant information and actions, and addresses structure before decoration. It then evaluates interaction patterns, applies usability heuristics, and defines acceptance checks.
 
-For substantial reviews, expect a task summary, an issue table, a before/after structure, material pattern decisions, and testable acceptance criteria. Focused questions receive focused answers.
+A focused question gets a recommendation and its trade-off. A standard review covers the affected task. A comprehensive review also traces transitions, roles and recovery across screens. If the task already works well, the review can return no findings.
+
+For substantial reviews, expect a task summary, an issue table, a before/after structure, material pattern decisions, and testable acceptance criteria.
 
 ## Design principles
 
 - **Organize around tasks.** Navigation should reflect how users work, rather than how the database is arranged.
 - **Make priority contextual.** Primary, supporting, secondary, and administrative information depend on the role and situation.
 - **Explain pattern choices.** Tabs, accordions, filters, and separate pages solve different problems.
-- **Use evidence and severity.** Findings distinguish observations, reports, and inferences, with severity from 0 to 4.
+- **Use evidence and severity.** Findings are labeled verified, reported or inferred, with severity from 0 to 4.
 - **Simplify without losing capability.** Keep important information, comparisons, actions, permissions, and recovery paths accessible.
 - **Protect continuity and trust.** Preserve input and return context; distinguish selection, saving, and completion, and keep failures distinct from empty results.
 - **Validate honestly.** Check relevant complete task paths and report observed behavior and untested assumptions without inventing user-test results.
@@ -112,24 +125,31 @@ Codex and Claude Code can load the skill through their skill systems. Other agen
 ```text
 ux-clarity/
 ├── SKILL.md                         # Entry point and central workflow
+├── .claude-plugin/marketplace.json  # Claude Code marketplace entry
+├── .github/                        # Metadata, link and Markdown checks
+├── evals/                          # Prompts, rubric and isolated HTML fixture
 ├── agents/
 │   └── openai.yaml                  # Codex display metadata
 ├── references/
+│   ├── cognitive-load.md            # Trace decisions across screens
+│   ├── interaction-patterns.md      # Check controls and accessibility
 │   ├── pattern-selection.md         # Choose patterns and explain trade-offs
 │   ├── heuristic-audit.md           # Usability checks and severity
 │   ├── dashboards-tables-forms.md   # Operational interface guidance
 │   ├── validation.md                # Acceptance checks and research methods
-│   ├── worked-example.md            # Example of competing UX requirements
+│   ├── worked-example.md            # Sales and mobile music examples
 │   └── source-notes.md              # Sources, adaptations, and exclusions
 ├── README.md
 └── LICENSE
 ```
 
-Start with [SKILL.md](SKILL.md), or read the [worked example](references/worked-example.md) to see the approach in context. Reference documents are loaded when relevant to the task.
+Start with [SKILL.md](SKILL.md), or read the [worked examples](references/worked-example.md) to see the approach in context. Reference documents are loaded when relevant to the task.
 
 ## Validation status
 
-Version 1.0 is an initial release. Structural and installer checks establish that the package can be discovered and installed; they do not establish that every agent will make good UX decisions. Real product trials and user testing are still needed to assess usability outcomes.
+The [validation workflow](.github/workflows/validate.yml) checks skill metadata, local Markdown file links and Markdown formatting on pushes and pull requests. Its Python and Node tools are development-only.
+
+Use the [behavioral evaluation](evals/README.md) to compare answers with and without the skill on ten synthetic tasks. The [first comparison](evals/results.md) records decisions and limitations. CI does not run agents. Product trials with representative users are still needed to assess usability outcomes.
 
 ## Sources and attribution
 

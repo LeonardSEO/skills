@@ -1,57 +1,54 @@
-# Worked example: a crowded operational sales application
+# Worked examples
 
-This fictionalized scenario demonstrates the expected level of judgment. It is not a universal dashboard template and should never be output verbatim for a different product.
+These fictional audits illustrate how to separate a reported symptom from an inferred cause. All acceptance checks below are proposed.
 
-## Context
+## Sales workspace
 
-An internal sales application contains a work queue, proposals, follow-up reminders, message templates, reporting, and date-based appointments. A marketing stakeholder reports that key actions are hard to find and recommends adding tabs or accordions throughout. The primary sales role prepares and sends proposals; marketing occasionally edits email templates; managers monitor outcomes.
+### 1. Goal and current user task
 
-## Input observations
+Sales staff schedule follow-ups and marketing staff edit message templates. A stakeholder asks for tabs throughout. The only evidence is feedback and a screenshot. The cause of missed actions is uncertain.
 
-1. An insights page displays multiple rows that look like duplicate configuration versions. Users want period filters and consolidated results.
-2. On the proposals page, "Sent" appears before "Draft / Preparation" although salespeople normally work on drafts first. The overview omits some useful context such as estimated amount.
-3. On follow-up, an expanded email-history panel pushes "Schedule a reminder" and "Automatic reminders" below the fold.
-4. On communications, the template editor is far down the page; all automation settings are expanded.
-5. A selected template remains expanded when the user returns and there is no clear cancel/clear action.
-6. An appointment date picker accepts dates before the allowed scheduling window.
+### 2. Key findings
 
-## A good analysis differentiates three things
-
-- **Confirmed functional issues:** Missing cancellation, invalid new appointment selection, and unexpected persistence are candidates for verification and targeted fixes.
-- **Task-priority issues:** Draft work and template editing should be more prominent **for the roles that do that work**; another role may reasonably want another default view.
-- **Unsettled pattern decisions:** Consolidating versions, adding three tabs, or collapsing every group are proposed solutions, not established requirements. First determine the object model and tasks.
-
-## Example recommendation table
-
-| Area | User problem | Suggested structural change | Reason / qualification | Test |
+| Task and location | Evidence | Impact and provisional severity | Fix and trade-off | Check |
 | --- | --- | --- | --- | --- |
-| Insights | Duplicates make results hard to interpret | Use a consolidated summary with date-range filter and version drill-down | Preserve versions if their identity or metrics differ; clarify aggregate definition | Can users tell aggregate results from version history? |
-| Proposals | Daily work competes with history | Default the sales role to "Needs action" or "Draft / Preparation"; keep Sent reachable | A role-specific queue may be clearer than reversing a global order for everyone | Can a salesperson resume the next quote? |
-| Proposals | Users cannot judge priority from the list | Add only the high-value decision columns (e.g., amount, region) | Confirm users actually use the fields and permission allows them | Can users select the correct item without opening each record? |
-| Follow-up | Main actions pushed out of sight | Surface reminder actions first; move history to secondary section or accordion | Use tabs only if activities are genuine peer workflows, not simply because there are three sections | Are reminder actions immediately discoverable? |
-| Communications | Template editing is obscured | Put the editor's entry point near the top for the marketing role; group automated settings compactly | Do not make every setting collapsed if frequent editing requires repeated disclosure | Can marketing find and edit a template unaided? |
-| Template editing | User cannot escape selected state | Provide Cancel/Clear with consistent state reset or explicit draft persistence | Ensure unsaved edits cannot silently disappear | Select, cancel, return, and verify state |
-| Appointments | Invalid dates can be entered | Constrain new appointments by business rules; validate on server too | Preserve legitimate viewing/editing of past appointments | Test today, yesterday, timezone boundary, historical edit |
+| Marketing → abandon a template edit | Reported — staff say an old selection reappears and they cannot clear it | Staff may edit the wrong template. 3 if this recurs across sessions | Add a clear exit and protect unsaved work. Discarding changes can require a decision. | A |
+| Sales → schedule a follow-up | Inferred — history fills the first screen above the reminder controls | Staff may miss scheduling. 2, frequency unknown | Put scheduling above history. Less history fits at first glance. | B |
 
-## Pattern selection example
+### 3. Proposed structure
 
-Consider the follow-up page. Three proposed tabs are not automatically better than three titled sections:
+- Templates currently open with a previous selection. Show the selected template, editor, save state and exit together. Keep automation settings secondary.
+- Follow-up currently leads with history. Lead with scheduling and the latest contact, then full history and automation settings.
 
-- If these are independent frequent tasks with distinct UI and long bodies, named peer tabs can reduce clutter.
-- If all three require shared controls or comparisons, keep them on one page with visible task shortcuts.
-- If the third area is historical context only, a labelled collapsed detail section is more appropriate than a peer tab.
+### 4. Pattern decisions
 
-A good recommendation names the most likely pattern **and** states the user behavior that would confirm or overturn it. Avoid "just add three tabs" as a substitute for diagnosis.
+Keep the latest contact beside scheduling because it informs the reminder date. Use a labeled disclosure for older history if seldom consulted. If staff compare multiple contacts while scheduling, keep history expanded. Tabs would separate the decision from its context.
 
-## Example acceptance checks
+### 5. Acceptance checks
 
-- A new sales session opens on a task-relevant queue without hiding other statuses.
-- Follow-up scheduling is discoverable without opening unrelated communication history.
-- Relevant table fields are scannable at normal desktop and narrow viewport widths.
-- A template edit can be abandoned without saving or carrying stale UI state to another page.
-- Any aggregation of versions preserves meaning and avoids double counting.
-- No role acquires access to newly surfaced actions it lacked before.
+- **A** — As marketing, edit a template, cancel, choose whether to discard, then return. Check the saved text and selection match the choice and no other role gained edit access.
+- **B** — As sales, open a record with long history at narrow width. Find the latest contact and schedule a reminder by keyboard without opening older history. Observe whether staff still need the full history.
 
-## Example concise conclusion
+## Mobile music library
 
-"Reorder and group the work by task priority before adding more navigation. Give active sales work the first position, keep reports separate from workflow controls, and allow temporary selections to be cancelled. Validate the proposal/status model before combining rows. Tabs may help only where the user is choosing among peer workflows; accordions are better for secondary details."
+### 1. Goal and current user task
+
+A listener compares downloaded albums and opens a track list. A recorded test shows Back returning to the top of the unfiltered library. The listener's preferred sort order is unknown.
+
+### 2. Key findings
+
+| Task and location | Evidence | Impact and provisional severity | Fix and trade-off | Check |
+| --- | --- | --- | --- | --- |
+| Listener → resume browsing after album details | Verified — the recording shows the Downloads filter and list position reset on Back | The listener must filter and scroll again. 2, repetition unknown | Restore the filter and album anchor. Removed albums need a fallback. | C |
+
+### 3. Proposed structure
+
+Library → album → reset library becomes filtered library → album → same filtered library. Keep playback controls available and show the active filter above the list. Leave metadata in details.
+
+### 4. Pattern decisions
+
+Push details onto the native navigation stack. Downloads narrows one collection, so a filter preserves the current sort and avoids a second library destination.
+
+### 5. Acceptance checks
+
+- **C** — Filter to Downloads, scroll, open an album and use system Back. Check filter, sort, visible album and focus. Repeat after interruption and after deleting that download in a fixture. Keep the valid filter and focus a remaining album or show an honest empty state.
