@@ -16,6 +16,6 @@ Run `npx skills add . --list` at the repository root after adding or renaming a 
 
 Keep the README catalog sorted by skill name and link to each imported revision. Preserve licenses, supporting files and local adaptations. Update the counts when the collection changes.
 
-The full installer fetches two rstack skills directly from their author. Keep the explicit selection to avoid replacing `unslop`. Keep Codex plugin installation separate and test it with an isolated `CODEX_HOME` and home directory.
+The full installer fetches two rstack skills directly from their author. Keep the explicit selection to avoid replacing `unslop`. Keep plugin installation separate and test each supported CLI in an isolated home and profile. Keep the README agent-neutral, including examples and links.
 
 The weekly updater reads commit-pinned GitHub URLs from the README table. When adding an upstream skill, keep the same link format and reproduce any local adaptations in `.github/update_skills.py`. Register locally maintained skills alongside `humanize-writing` in the exclusion set. Run `python3 -B -m unittest discover -s .github` after changing the updater.

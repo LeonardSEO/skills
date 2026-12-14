@@ -20,46 +20,11 @@ npx skills add LeonardSEO/ux-clarity
 
 The [Skills CLI](https://github.com/vercel-labs/skills) lets you choose your coding agents. Installation is project-local by default; add `-g` for installation across projects. The CLI requires Node.js 22.20 or later; the skill itself has no runtime dependencies.
 
-Install directly for Codex and Claude Code:
-
-```bash
-npx skills add LeonardSEO/ux-clarity --skill ux-clarity --agent codex claude-code -y
-```
-
-Install globally:
-
-```bash
-npx skills add LeonardSEO/ux-clarity -g
-```
-
-### Claude Code marketplace
-
-As an alternative to the Skills CLI, use these commands in Claude Code with a repository revision containing the marketplace manifest.
-
-```text
-/plugin marketplace add LeonardSEO/ux-clarity
-/plugin install ux-clarity@leonardseo
-```
-
-For a local checkout, replace `LeonardSEO/ux-clarity` with its absolute path. Choose one installation method to avoid duplicate skills.
-
-<details>
-<summary>Manual installation</summary>
-
-Download or clone this repository, then copy its contents into a folder named `ux-clarity` in your agent's skill directory.
-
-| Agent | Project installation | Global installation |
-| --- | --- | --- |
-| Codex | `.agents/skills/ux-clarity/` | `~/.agents/skills/ux-clarity/` |
-| Claude Code | `.claude/skills/ux-clarity/` | `~/.claude/skills/ux-clarity/` |
-
-Keep `SKILL.md`, `references/`, and `agents/` together so relative references continue to work. Other agents can use the same files if they support the `SKILL.md` format; consult their installation instructions.
-
-</details>
+For a manual installation, copy the `ux-clarity` folder into your agent's skill directory. Keep `SKILL.md`, `references/`, and `agents/` together so relative references continue to work.
 
 ## Quick start
 
-In Codex, invoke the skill with `$ux-clarity`. For a standalone Claude Code skill, use `/ux-clarity`. For a plugin installation, select UX Clarity from the slash command menu. Follow your agent's invocation convention elsewhere.
+Select `ux-clarity` in your agent's skill menu or use its command syntax. Try one of the following prompts.
 
 ### Audit an existing interface
 
@@ -118,18 +83,17 @@ There are no artificial “10/10 UX” scores, fixed click limits, or mandatory 
 
 The skill consists of English Markdown instructions and optional agent metadata. It requires no external plugins, hooks, MCP servers, UI libraries, or framework-specific tooling. The installer is optional.
 
-Codex and Claude Code can load the skill through their skill systems. Other agents that support `SKILL.md` can use the same instruction set. Browser interaction and implementation checks depend on the tools available to the agent; a screenshot alone does not verify an interaction.
+The skill works with agents that support `SKILL.md`. Browser interaction and implementation checks depend on the tools available to the agent; a screenshot alone does not verify an interaction.
 
 ## What's included
 
 ```text
 ux-clarity/
 ├── SKILL.md                         # Entry point and central workflow
-├── .claude-plugin/marketplace.json  # Claude Code marketplace entry
 ├── .github/                        # Metadata, link and Markdown checks
 ├── evals/                          # Prompts, rubric and isolated HTML fixture
 ├── agents/
-│   └── openai.yaml                  # Codex display metadata
+│   └── openai.yaml                  # Agent display metadata
 ├── references/
 │   ├── cognitive-load.md            # Trace decisions across screens
 │   ├── interaction-patterns.md      # Check controls and accessibility

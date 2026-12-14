@@ -36,9 +36,10 @@ jobs:
           DISABLE_TELEMETRY: '1'
         run: |
           project=$(mktemp -d)
-          (cd "$project" && npx -y skills@1.11.0 add "$GITHUB_WORKSPACE" --skill '*' -a codex -y)
+          (cd "$project" && npx -y skills@1.11.0 add "$GITHUB_WORKSPACE" --skill '*' -a codex claude-code -y)
           for entry in */SKILL.md; do
             cmp "$entry" "$project/.agents/skills/$entry"
+            cmp "$entry" "$project/.claude/skills/$entry"
           done
 
       - name: Open and squash-merge the verified update

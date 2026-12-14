@@ -4,7 +4,7 @@
   <strong>My personal collection of skills for the tasks I repeat across projects.</strong><br>
   <a href="#install">Install</a> &nbsp; · &nbsp;
   <a href="#skills">Skills A–Z</a> &nbsp; · &nbsp;
-  <a href="#codex-plugins">Codex plugins</a> &nbsp; · &nbsp;
+  <a href="#plugins">Plugins</a> &nbsp; · &nbsp;
   <a href="#add-a-skill">Add a skill</a> &nbsp; · &nbsp;
   <a href="https://github.com/vercel-labs/skills/blob/main/docs/commands.md">CLI reference ↗</a>
 </p>
@@ -27,7 +27,7 @@ The [installer](install.mjs) runs the skills CLI twice. It installs the 20 skill
 npx skills add LeonardSEO/skills --all
 ```
 
-Both options skip the skills CLI's selection prompts. [Codex plugins](#codex-plugins) have a separate installer.
+Both options skip the skills CLI's selection prompts. [Plugins](#plugins) have a separate installer.
 
 ## Choose what to install
 
@@ -40,11 +40,11 @@ npx skills add LeonardSEO/skills --list
 | Goal | Command |
 | :--- | :--- |
 | Pick skills and agents interactively | `npx skills add LeonardSEO/skills` |
-| Install bundled skills for Codex in this project | `npx skills add LeonardSEO/skills --skill '*' -a codex -y` |
-| Install bundled skills for Codex across projects | `npx skills add LeonardSEO/skills --skill '*' -a codex -g -y` |
+| Install all bundled skills for one agent | `npx skills add LeonardSEO/skills --skill '*' -a <agent> -y` |
+| Install them for one agent across projects | `npx skills add LeonardSEO/skills --skill '*' -a <agent> -g -y` |
 | Install one skill by name | `npx skills add LeonardSEO/skills --skill <name>` |
 
-Replace `<name>` with a name from the preview. Run `npx skills list` to check your project installation, or `npx skills list -g` for global skills.
+Replace `<agent>` with your agent’s CLI identifier and `<name>` with a skill from the preview. Run `npx skills list` to check your project installation, or `npx skills list -g` for global skills.
 
 ## Skills
 
@@ -53,7 +53,7 @@ Replace `<name>` with a name from the preview. Run `npx skills list` to check yo
 | [agent-browser](agent-browser/SKILL.md) | Drive a browser through the agent-browser CLI. | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser/tree/d0f06133e8e30f699c6ac7d435e4dd04c899beea/skills/agent-browser) |
 | [apple-design](apple-design/SKILL.md) | Review Apple interfaces for layout, typography and accessibility. | [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill/tree/244c4464ceac61de5aedbf5e406fe4734bade999/plugin/skills/apple-design) |
 | [brainstorming](brainstorming/SKILL.md) | Turn a rough idea into an agreed design. | [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming) |
-| [create-verification-skill](create-verification-skill/SKILL.md) | Generate a project-specific verification workflow for Cursor. | [cursor/plugins](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill) |
+| [create-verification-skill](create-verification-skill/SKILL.md) | Generate a project-specific verification workflow. | [cursor/plugins](https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill) |
 | [design-taste-frontend](design-taste-frontend/SKILL.md) | Build company sites with a consistent visual direction. | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill) |
 | [evidence-driven-testing](https://github.com/michaelshimeles/rstack/tree/main/evidence-driven-testing) ¹ | Record test evidence and summarize observed behavior. | [michaelshimeles/rstack](https://github.com/michaelshimeles/rstack/tree/main/evidence-driven-testing) |
 | [find-skills](find-skills/SKILL.md) | Find skills for a task and learn how to install them. | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/5a6667828c196eb777dd1dc55189464b6f08a333/skills/find-skills) |
@@ -90,50 +90,31 @@ npx skills add michaelshimeles/rstack --skill evidence-driven-testing new-featur
 
 </details>
 
-## Codex plugins
+## Plugins
 
-Install all three for the current **Codex profile**. This changes your configured marketplaces and enables plugins across projects. You need Git and a [Codex CLI](https://developers.openai.com/codex/cli/) with `codex plugin add` support.
+Install all three plugins for **every supported agent CLI on your PATH**. You need Git and a recent CLI with marketplace support. This adds marketplaces and enables plugins in each detected user profile across projects.
 
 ```sh
 npx github:LeonardSEO/skills plugins --all
 ```
 
-| Plugin | Purpose |
-| :--- | :--- |
-| [Performance Engineering](https://github.com/LeonardSEO/performance-engineering) | Benchmark a workflow, compare designs and verify speedups. |
-| [Ponytail](https://github.com/DietrichGebert/ponytail) | Keep implementations small and verification focused. |
-| [Pstack for Codex](https://github.com/LeonardSEO/pstack-for-codex) | Add planning, code review and verification workflows. |
+The [installer](install.mjs) selects the appropriate plugin edition for each agent. To install just one plugin, replace `--all` with its ID.
 
-Pstack also provides Codex versions of `create-verification-skill` and `thermo-nuclear-code-quality-review`. The standalone versions in this collection come from Cursor.
+| Plugin | ID | Purpose |
+| :--- | :--- | :--- |
+| [Performance Engineering](https://github.com/LeonardSEO/performance-engineering) | `performance-engineering` | Benchmark workflows and verify speedups. |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail` | Keep implementations small and verification focused. |
+| [Pstack](https://github.com/cursor/plugins/tree/main/pstack) | `pstack` | Add planning, code review and verification workflows. |
 
-<details>
-<summary>Install just one plugin with the Codex CLI</summary>
-
-Run the pair of commands for the plugin you want.
-
-```sh
-# Performance Engineering
-codex plugin marketplace add LeonardSEO/performance-engineering
-codex plugin add performance-engineering@performance-engineering
-
-# Ponytail
-codex plugin marketplace add DietrichGebert/ponytail
-codex plugin add ponytail@ponytail
-
-# Pstack for Codex
-codex plugin marketplace add LeonardSEO/pstack-for-codex
-codex plugin add pstack-for-codex@leonardseo-pstack
-```
-
-</details>
+Some Pstack workflows overlap with standalone skills in this collection. Available commands vary by agent.
 
 ## Weekly updates
 
 Every Monday at 06:17 UTC, [Update skills](https://github.com/LeonardSEO/skills/actions/workflows/update-skills.yml) compares the pinned skills above with their upstream default branches. You can also select **Run workflow** on `main`.
 
-When files change, the workflow tests a fresh installation, opens one pull request and squash-merges it into `main`. A renamed skill, conflicting local edit or changed license file stops the update for review. The installation check does not evaluate the behavior of new instructions or scripts.
+When files change, the workflow verifies a fresh installation in both supported project layouts, opens one pull request and squash-merges it into `main`. A renamed skill, conflicting local edit or changed license file stops the update for review. The installation check does not evaluate the behavior of new instructions or scripts.
 
-`humanize-writing` is maintained locally. The two rstack skills and the Codex plugins come directly from their sources at install time. Existing installations are unchanged.
+`humanize-writing` is maintained locally. The two rstack skills and the plugins come directly from their sources at install time. Existing installations are unchanged.
 
 ## Add a skill
 

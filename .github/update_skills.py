@@ -77,6 +77,9 @@ def snapshot(root, subdir, dest):
         if name in ("create-verification-skill", "thermo-nuclear-code-quality-review"):
             license_file = source.parent.parent / "LICENSE"
         copy_file(license_file, dest)
+    if name == "ux-clarity":
+        # The standalone repository documents a different installation process.
+        copy_file(Path(name) / "README.md", dest)
     if name == "apple-design":
         copy_file(root / "NOTICE.md", dest)
     if name == "unslop":
