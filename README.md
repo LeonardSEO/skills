@@ -127,6 +127,14 @@ codex plugin add pstack-for-codex@leonardseo-pstack
 
 </details>
 
+## Weekly updates
+
+Every Monday at 06:17 UTC, [Update skills](https://github.com/LeonardSEO/skills/actions/workflows/update-skills.yml) compares the pinned skills above with their upstream default branches. You can also select **Run workflow** on `main`.
+
+When files change, the workflow tests a fresh installation, opens one pull request and squash-merges it into `main`. A renamed skill, conflicting local edit or changed license file stops the update for review. The installation check does not evaluate the behavior of new instructions or scripts.
+
+`humanize-writing` is maintained locally. The two rstack skills and the Codex plugins come directly from their sources at install time. Existing installations are unchanged.
+
 ## Add a skill
 
 Each top-level folder holds one skill. Open its `SKILL.md` to see when it applies and what it does.
