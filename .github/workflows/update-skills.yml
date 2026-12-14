@@ -1,0 +1,62 @@
+name: Update skills
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+concurrency: weekly-skill-updates
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Compare bundled skills with their upstream repositories
+        id: sync
+        run: |
+          python3 .github/update_skills.py > "$RUNNER_TEMP/changes.md"
+          if test -s "$RUNNER_TEMP/changes.md"; then
+            cat "$RUNNER_TEMP/changes.md" >> "$GITHUB_STEP_SUMMARY"
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'All tracked skills are up to date.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Verify the collection installs with the skills CLI
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          DISABLE_TELEMETRY: '1'
+        run: |
+          project=$(mktemp -d)
+          (cd "$project" && npx -y skills@1.11.0 add "$GITHUB_WORKSPACE" --skill '*' -a codex -y)
+          for entry in */SKILL.md; do
+            cmp "$entry" "$project/.agents/skills/$entry"
+          done
+
+      - name: Open and squash-merge the verified update
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="automation/skills-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add -- README.md
+          for entry in */SKILL.md; do
+            git add -A -- "${entry%/SKILL.md}"
+          done
+          git commit -m 'Update bundled agent skills'
+          gh auth setup-git
+          git push origin "$branch"
+          pr=$(gh pr create --base main --head "$branch" --title 'Update bundled agent skills' --body-file "$RUNNER_TEMP/changes.md")
+          echo "$pr" >> "$GITHUB_STEP_SUMMARY"
+          gh pr merge "$pr" --squash --match-head-commit "$(git rev-parse HEAD)" --delete-branch
