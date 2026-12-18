@@ -85,13 +85,13 @@ npx skills add michaelshimeles/rstack -g --skill evidence-driven-testing new-fea
 
 ## Plugins
 
-Native plugins require a compatible marketplace. The plugin installer targets supported CLIs on your PATH and has narrower coverage than the skills installer. You need Git and a recent CLI with marketplace support. This adds marketplaces and enables plugins in each detected user profile across projects.
+Install compatible plugins globally for existing agent profiles. You need Git and the corresponding agent CLIs on your PATH. Run the command in a terminal so you can review any trust prompts.
 
 ```sh
 npx github:LeonardSEO/skills plugins --all
 ```
 
-The [installer](install.mjs) selects the appropriate plugin edition for each agent. To install just one plugin, replace `--all` with its ID.
+The [installer](install.mjs) checks each profile against the available native installers. Plugin coverage varies by agent. If one installation fails, the others continue and the command reports a failure. Some agents require a restart or separate hook approval. To install just one plugin, replace `--all` with its ID.
 
 | Plugin | ID | Purpose |
 | :--- | :--- | :--- |
