@@ -28,10 +28,26 @@ if (extra.length || !(group === 'skills' && selection === '--all' || group === '
 }
 
 if (group === 'skills') {
-  run('npx', '-y', 'skills', 'add', 'LeonardSEO/skills', '--all');
-  // Select only the two rstack skills. --all would also replace our copy of unslop.
-  run('npx', '-y', 'skills', 'add', 'michaelshimeles/rstack',
-    '--skill', 'evidence-driven-testing', 'new-feature', '--agent', '*', '-y');
+  const { detectAgents, installSkills } = await import('skills');
+  const { agents } = await detectAgents();
+  const targets = agents.filter(agent => agent.globalSkillsDir).map(agent => agent.id);
+  if (!targets.length) {
+    console.error('No configured agents with global skill support found. Set up an agent first.');
+    process.exit(1);
+  }
+
+  console.log(`Installing global skills for ${targets.join(', ')}`);
+  for (const [source, skills] of [
+    ['LeonardSEO/skills'],
+    ['michaelshimeles/rstack', ['evidence-driven-testing', 'new-feature']],
+  ]) {
+    const result = await installSkills(source, { scope: 'global', agents: targets, skills });
+    for (const failure of result.failed) {
+      console.error(`${failure.agent}/${failure.skill}: ${failure.message}`);
+    }
+    if (result.failed.length) process.exit(1);
+    console.log(`Installed ${new Set(result.installed.map(item => item.skill)).size} skills from ${source}`);
+  }
 } else {
   const agents = ['codex', 'claude'].filter(command =>
     spawnSync(command, ['--version'], { stdio: 'ignore', shell: process.platform === 'win32' }).status === 0

@@ -35,11 +35,16 @@ jobs:
         env:
           DISABLE_TELEMETRY: '1'
         run: |
+          HOME=$(mktemp -d)
+          export HOME
           project=$(mktemp -d)
-          (cd "$project" && npx -y skills@1.11.0 add "$GITHUB_WORKSPACE" --skill '*' -a codex claude-code -y)
+          (cd "$project" && npx -y skills@1.11.0 add "$GITHUB_WORKSPACE" --global --skill '*' -a codex claude-code grok windsurf -y)
+          test ! -e "$HOME/.kiro"
+          test ! -e "$project/.agents"
           for entry in */SKILL.md; do
-            cmp "$entry" "$project/.agents/skills/$entry"
-            cmp "$entry" "$project/.claude/skills/$entry"
+            for dir in .agents .claude .grok .codeium/windsurf; do
+              cmp "$entry" "$HOME/$dir/skills/$entry"
+            done
           done
 
       - name: Open and squash-merge the verified update

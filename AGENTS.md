@@ -1,6 +1,6 @@
 # LeonardSEO/skills
 
-This repository holds Leonard's personal collection of reusable agent skills. Leonard chooses which skills belong here. People can install the whole collection with `npx skills add LeonardSEO/skills --all`.
+This repository holds Leonard's personal collection of reusable agent skills. Leonard chooses which skills belong here. People can install the whole collection with `npx github:LeonardSEO/skills skills --all`.
 
 ## Maintain the collection
 

@@ -3,5 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "bin": { "leonardseo-skills": "install.mjs" },
+  "dependencies": { "skills": "1.11.0" },
   "files": ["install.mjs"]
 }
