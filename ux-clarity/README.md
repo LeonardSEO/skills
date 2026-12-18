@@ -12,13 +12,13 @@ Use it for websites, applications, admin panels, dashboards, settings, tables, a
 
 ## Installation
 
-Run this from the project where you want to use the skill:
+Install globally across projects.
 
 ```bash
-npx skills add LeonardSEO/ux-clarity
+npx skills add LeonardSEO/ux-clarity -g --agent <agent>
 ```
 
-The [Skills CLI](https://github.com/vercel-labs/skills) lets you choose your coding agents. Installation is project-local by default; add `-g` for installation across projects. The CLI requires Node.js 22.20 or later; the skill itself has no runtime dependencies.
+The [Skills CLI](https://github.com/vercel-labs/skills) installs the skill for the agent you select. Replace `<agent>` with its identifier. The CLI requires Node.js 22.20 or later; the skill itself has no runtime dependencies.
 
 For a manual installation, copy the `ux-clarity` folder into your agent's skill directory. Keep `SKILL.md`, `references/`, and `agents/` together so relative references continue to work.
 

@@ -11,23 +11,17 @@
 
 ## Install
 
-Run from your project directory with [Node.js](https://nodejs.org/) 22.20 or later. Pick **one** of the following options.
-
-**Full collection · 22 skills**
+With [Node.js](https://nodejs.org/) 22.20 or later, run this from any directory.
 
 ```sh
 npx github:LeonardSEO/skills skills --all
 ```
 
-The [installer](install.mjs) runs the skills CLI twice. It installs the 20 skills in this repository, then fetches just `evidence-driven-testing` and `new-feature` directly from [rstack](https://github.com/michaelshimeles/rstack#sources-and-licenses). Both steps target all supported agents in the current project. Existing skills with matching names may be replaced.
+This installs **all 22 skills globally** for detected agents with global skill support. The [installer](install.mjs) checks for existing agent profiles before writing files. If it finds none, it stops. Several agents share a global skills directory.
 
-**This repository only · 20 skills**
+The installer fetches 20 bundled skills and two directly from [rstack](https://github.com/michaelshimeles/rstack#sources-and-licenses). Existing global skills with matching names may be replaced. Existing project copies stay in place and may take precedence.
 
-```sh
-npx skills add LeonardSEO/skills --all
-```
-
-Both options skip the skills CLI's selection prompts. [Plugins](#plugins) have a separate installer.
+[Plugins](#plugins) have a separate installer.
 
 ## Choose what to install
 
@@ -39,12 +33,11 @@ npx skills add LeonardSEO/skills --list
 
 | Goal | Command |
 | :--- | :--- |
-| Pick skills and agents interactively | `npx skills add LeonardSEO/skills` |
-| Install all bundled skills for one agent | `npx skills add LeonardSEO/skills --skill '*' -a <agent> -y` |
-| Install them for one agent across projects | `npx skills add LeonardSEO/skills --skill '*' -a <agent> -g -y` |
-| Install one skill by name | `npx skills add LeonardSEO/skills --skill <name>` |
+| Pick skills and agents interactively | `npx skills add LeonardSEO/skills -g` |
+| Install all bundled skills for one agent | `npx skills add LeonardSEO/skills --skill '*' -a <agent> -g -y` |
+| Install one skill by name | `npx skills add LeonardSEO/skills -g --skill <name>` |
 
-Replace `<agent>` with your agent’s CLI identifier and `<name>` with a skill from the preview. Run `npx skills list` to check your project installation, or `npx skills list -g` for global skills.
+Replace `<agent>` with your agent’s CLI identifier and `<name>` with a skill from the preview. Run `npx skills list -g` from any project to see your global skills.
 
 ## Skills
 
@@ -76,7 +69,7 @@ Replace `<agent>` with your agent’s CLI identifier and `<name>` with a skill f
 ¹ Fetched directly by the full installer. The upstream project provides no redistribution license for these two skills. To add just those two to an existing installation, run:
 
 ```sh
-npx skills add michaelshimeles/rstack --skill evidence-driven-testing new-feature --agent '*' -y
+npx skills add michaelshimeles/rstack -g --skill evidence-driven-testing new-feature -a <agent> -y
 ```
 
 <details>
@@ -92,7 +85,7 @@ npx skills add michaelshimeles/rstack --skill evidence-driven-testing new-featur
 
 ## Plugins
 
-Install all three plugins for **every supported agent CLI on your PATH**. You need Git and a recent CLI with marketplace support. This adds marketplaces and enables plugins in each detected user profile across projects.
+Native plugins require a compatible marketplace. The plugin installer targets supported CLIs on your PATH and has narrower coverage than the skills installer. You need Git and a recent CLI with marketplace support. This adds marketplaces and enables plugins in each detected user profile across projects.
 
 ```sh
 npx github:LeonardSEO/skills plugins --all
@@ -112,7 +105,7 @@ Some Pstack workflows overlap with standalone skills in this collection. Availab
 
 Every Monday at 06:17 UTC, [Update skills](https://github.com/LeonardSEO/skills/actions/workflows/update-skills.yml) compares the pinned skills above with their upstream default branches. You can also select **Run workflow** on `main`.
 
-When files change, the workflow verifies a fresh installation in both supported project layouts, opens one pull request and squash-merges it into `main`. A renamed skill, conflicting local edit or changed license file stops the update for review. The installation check does not evaluate the behavior of new instructions or scripts.
+When files change, the workflow checks a fresh global installation across multiple agent directories, opens one pull request and squash-merges it into `main`. A renamed skill, conflicting local edit or changed license file stops the update for review. The installation check does not evaluate the behavior of new instructions or scripts.
 
 `humanize-writing` is maintained locally. The two rstack skills and the plugins come directly from their sources at install time. Existing installations are unchanged.
 
